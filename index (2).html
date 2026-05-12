@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>עקרונות הגדוד לתעסוקה מבצעית</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Heebo', 'Arial Hebrew', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background: #111f11;
+    color: #f0ede4;
+    direction: rtl;
+    padding: 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    max-width: 520px;
+    margin: 0 auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .header {
+    text-align: center;
+    border-bottom: 2px solid #c8a832;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .unit-badge {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c8a832;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #f0ede4;
+    line-height: 1.3;
+  }
+  .header .sub {
+    font-size: 12px;
+    color: #7a9e7a;
+    margin-top: 6px;
+  }
+
+  .section {
+    margin-bottom: 10px;
+    border: 1px solid #3a5a3a;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: #2d4a2d;
+    padding: 14px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    min-height: 48px;
+  }
+  .section-num {
+    background: #c8a832;
+    color: #1a2e1a;
+    font-size: 12px;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f0ede4;
+    flex: 1;
+  }
+  .chevron {
+    color: #7a9e7a;
+    font-size: 18px;
+    transition: transform 0.25s ease;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  .section-body {
+    display: none;
+    padding: 14px;
+    background: #1a2e1a;
+  }
+  .section-body.open { display: block; }
+
+  .tagline {
+    font-size: 14px;
+    font-weight: 700;
+    color: #c8a832;
+    border-right: 3px solid #c8a832;
+    padding-right: 10px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .body-text {
+    font-size: 13px;
+    color: #b8d4b8;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .highlight-box {
+    background: #2d4a2d;
+    border-right: 4px solid #c8a832;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: 13px;
+    color: #f0ede4;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .rule-box {
+    background: #0f1a0f;
+    border: 1px solid #3a5a3a;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #7a9e7a;
+    line-height: 1.6;
+  }
+  .rule-box strong { color: #c8a832; }
+
+  ul.blist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.blist li {
+    font-size: 13px;
+    color: #b8d4b8;
+    padding: 8px 0;
+    border-bottom: 1px solid #2a3e2a;
+    display: flex;
+    gap: 8px;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  ul.blist li:last-child { border-bottom: none; }
+  ul.blist li::before {
+    content: '▸';
+    color: #c8a832;
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .rule-item {
+    background: #0f1a0f;
+    border: 1px solid #3a5a3a;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+  }
+  .rule-item .rt { font-size: 13px; font-weight: 700; color: #c8a832; margin-bottom: 3px; }
+  .rule-item .rd { font-size: 12px; color: #7a9e7a; line-height: 1.5; }
+
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .cmd-card {
+    background: #0f1a0f;
+    border: 1px solid #3a5a3a;
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .cmd-card .ct { font-size: 13px; font-weight: 700; color: #c8a832; margin-bottom: 4px; }
+  .cmd-card .cd { font-size: 12px; color: #7a9e7a; line-height: 1.5; }
+
+  .footer {
+    margin-top: 14px;
+    border-top: 1px solid #3a5a3a;
+    padding-top: 14px;
+    text-align: center;
+  }
+  .footer .ftitle { font-size: 12px; color: #c8a832; letter-spacing: 2px; margin-bottom: 10px; }
+  .three-sum {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .sum-item {
+    background: #2d4a2d;
+    border-radius: 6px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .sum-num { font-size: 24px; font-weight: 900; color: #c8a832; line-height: 1; }
+  .sum-text { font-size: 10px; color: #7a9e7a; margin-top: 4px; line-height: 1.4; }
+
+  .sub-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #c8a832;
+    margin: 10px 0 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="unit-badge">מסמך פנימי — גדוד</div>
+  <h1>עקרונות הגדוד<br>לתעסוקה מבצעית</h1>
+  <div class="sub">לחץ על כל סעיף לפתיחה</div>
+</div>
+
+<!-- 1 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">1</div>
+    <div class="section-title">התכווננות</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    <div class="tagline">מה שנעשה בקו יקבע את הזהות הגדודית מכאן והלאה.</div>
+    <div class="body-text">אנחנו עולים לקו בפעם הראשונה בתולדות הגדוד. אין היסטוריה גדודית להישען עליה. כל החלטה קטנה — מסדר ציוד, דיבור בקשר, תחקיר — היא החלטה על הזהות הגדודית.</div>
+    <div class="highlight-box">כל מה שחייל עושה היום — חייל שלא מכיר בגדוד יעשה בדיוק אותו הדבר בעוד חמש שנים.</div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">2</div>
+    <div class="section-title">העיקר — משימת ההגנה</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    <div class="tagline">לפני הכל: לעמוד במשימת ההגנה.</div>
+    <div class="sub-label">א. הבנת המשימה לעומק</div>
+    <ul class="blist">
+      <li>סיורי שטח בגזרה — ברמת כל מסגרת. מפק"צ שלא סייר בכל הגזרה — לא מכיר אותה.</li>
+      <li>לימוד הפקודה עד שכל מפקד יכול לאמר אותה בעל פה. לא "לקרוא" — לדעת.</li>
+      <li>כתיבת פקודת הגנה ברמת פלוגה ומחלקה. השאלה המרכזית: "מה הבעיה המבצעית שאני פותר?"</li>
+      <li>קריאת תחקירים ולקחים מיחידות קודמות — מי שלא לומד מהקודמים חוזר על טעויותיהם.</li>
+    </ul>
+    <div class="sub-label">ב. אחריות</div>
+    <div class="rule-item"><div class="rt">אם ראיתי — זה שלי</div><div class="rd">מפקד שראה תקלה ולא טיפל — הוא אחד הגורמים לה.</div></div>
+    <div class="rule-item"><div class="rt">אם לא ברור — שואלים עד שברור</div><div class="rd">אי-בהירות היא לא סיבה לאי-פעולה, היא סיבה להתחיל לברר.</div></div>
+    <div class="rule-item"><div class="rt">אין אף אחד מאחורי השולחן</div><div class="rd">נסה לפתור. לא הצלחת — הצף, כדי שמי שיכול לפתור יבין שזה אתגר שלו.</div></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">3</div>
+    <div class="section-title">הגדרת הצלחה וכישלון</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    <div class="tagline">לפני שעולים — כל מסגרת מגדירה בכתב:</div>
+    <ul class="blist">
+      <li>מה ייחשב <strong style="color:#c8a832">הצלחה</strong> במשימה? (מעבר ל"לא קרה שום דבר רע")</li>
+      <li>מה ייחשב <strong style="color:#c8a832">כישלון</strong>? מה הקו שאם חציתי — נכשלתי, גם אם לא קרה דבר</li>
+      <li>מה אני <strong style="color:#c8a832">מגבה ומה לא</strong>? מה ללא פשרה ומה סובל גמישות — שקף לפקודים</li>
+      <li>מה <strong style="color:#c8a832">דרישות הסף</strong>? הרמה שמתחתיה לא יוצאים למשימה (רק דברים שבשליטתך)</li>
+    </ul>
+    <div class="rule-box">ללא הגדרות ברורות — נתחקר כל לילה על <strong>תחושות</strong>, לא על <strong>ביצועים</strong>. ההגדרות האלה הן היסוד של התחקיר.</div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">4</div>
+    <div class="section-title">אפיון מופעים ופורמטים</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    <div class="tagline">לכל מסגרת — שלוש קטגוריות חובה:</div>
+    <ul class="blist">
+      <li><strong style="color:#c8a832">מופעים חוזרים:</strong> כרמל עם שחר, חילופי משימות, מסדרי ציוד, ארוחות, תחקירים, תדריך מוצב, אבטחת מחנה</li>
+      <li><strong style="color:#c8a832">מופעים נפוצים:</strong> צ׳ק פוסט, יזומה, הפעלת כ״כ</li>
+      <li><strong style="color:#c8a832">מופעים חריגים:</strong> התקלות, נמ״ח, הפס״ד, אובדן ציוד משמעותי</li>
+    </ul>
+    <div class="rule-box"><strong>בד"ח הוא לא בירוקרטיה</strong> — הוא הזיכרון של הגדוד. מה שמאפשר ללוחם שלישי שמגיע בהחלפה לבצע את המשימה באותה רמה כמו הראשון.</div>
+    <div class="sub-label" style="margin-top:12px">פורמטים — שני כללים:</div>
+    <ul class="blist">
+      <li>בונים פורמטים כדי לראות שהם עוזרים — אם לא, משנים. פורמט שלא עובד הוא מכשול, לא נכס.</li>
+      <li>מי שמבצע מכיר את הפורמט, לא רק ממלא אותו.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">5</div>
+    <div class="section-title">איך נראה חייל בגדוד</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    <ul class="blist">
+      <li>ציוד לחימה מלא, תמיד, שרוולים למטה</li>
+      <li>נעליים צבאיות עם גומיות, או נעלי הרים שאושרו על ידי המ"פ</li>
+      <li>בזמן משימה מבצעית — <strong style="color:#c8a832">אין פלאפון. נקודה.</strong> הקשב של הלוחם זה מה שיש לו</li>
+      <li>בעמדות אחוריות מותר, בתנאי שאין פגיעה במשימה והמפקד אישר מראש</li>
+      <li>פלאפון ביד בעמדה = עבירת משמעת, לא "שכחה". מפקדים מטפלים בזה כעבירה</li>
+    </ul>
+    <div class="tagline" style="margin-top:12px">כל משימה — שלושה שלבים ללא יוצא מן הכלל:</div>
+    <ul class="blist">
+      <li><strong style="color:#c8a832">מסדר ציוד</strong> — לפני יציאה. אחריות מפקד המסגרת המבצעת</li>
+      <li><strong style="color:#c8a832">תדריך מפקד</strong> — גם אם "יודעים כבר". תדריך הוא התכווננות חשובה</li>
+      <li><strong style="color:#c8a832">תרגול קצר</strong> — לפחות תרחיש אחד מתורגל. מחסום: קמ"ג. סיור: תצפיות, קשר, התקלות</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">6</div>
+    <div class="section-title">עקרונות הגדוד</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    <div class="highlight-box">אין "מתח מבצעי" — יש משמעת מבצעית.<br><span style="font-size:12px;color:#7a9e7a;font-weight:400">סטנדרט גבוה בשגרה = משמעת גבוהה באירוע. לוחם שלא עושה מסדר בשגרה — לא יעשה באירוע.</span></div>
+
+    <div class="sub-label">תחקיר יומי — שלוש שאלות:</div>
+    <ul class="blist">
+      <li>מה קרה?</li>
+      <li>למה זה קרה?</li>
+      <li>מה נשנה מחר?</li>
+    </ul>
+    <div class="rule-box">מי שמתחקר בכנות — משתפר. מי שמגן על עצמו — קופא. מפקד שמחפש להצדיק את עצמו במקום ללמוד — הורס את הכלי הכי חזק שיש לנו.</div>
+
+    <div class="sub-label">בטיחות — שלושה עקרונות לא מתפשרים:</div>
+    <ul class="blist">
+      <li>האם אני עומד מכאן במשימה שלי?</li>
+      <li><strong style="color:#c8a832">מחסה</strong> — מה בין ביני ובין האיום? מה ניתן לטייב?</li>
+      <li><strong style="color:#c8a832">חיפוי הדדי</strong> — מי מחפה עליי? על מי אני מחפה?</li>
+    </ul>
+    <div class="rule-box"><strong>נוכחות 75%</strong> — בכל מסגרת בכל רגע נתון. יוצא מן הכלל יחיד: יציאות שהוגדרו גדודיות.</div>
+
+    <div class="sub-label">החלטה תחת אי-ודאות:</div>
+    <div class="rule-box">בספק — פעל לטובת משימת ההגנה ובטיחות הלוחמים, בסדר הזה. אל תחכה לאישור אם ההמתנה עצמה היא סיכון. קבל החלטה.<br><br><strong>החוק שלי:</strong> החלטה שהתקבלה בזמן אמת, מתוך שיקול דעת שיטתי — גם אם התברר בדיעבד שהייתה שגויה — היא החלטה שאני עומד מאחוריה. מה שלא אעמוד מאחוריו הוא קיפאון.</div>
+
+    <div class="sub-label">הוראות פתיחה באש:</div>
+    <div class="rule-box">אתה חייב לוודא שאתה מבין את הוראות הפתיחה באש — לא בערך, לא ליד. ממש מבין. בחן את עצמך באמצעות מקת"גים. אם עמדת בהוראות — יש לך גיבוי מלא ממני.</div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">7</div>
+    <div class="section-title">ציפיות ממפקדים</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="ct">מ"פ</div>
+        <div class="cd">בעלים של הגזרה — לא "אחראי". מכיר כל לוחם בשם. מתחקר יומי עם סגן ומפקדי צוותות. מדבר כשיש אי-הסכמה.</div>
+      </div>
+      <div class="cmd-card">
+        <div class="ct">סגן</div>
+        <div class="cd">מ"פ בהיעדרו. בעלים של משאבי הפלוגה. כתובת למפק"צים וסמלים — אח גדול שיודע לתת עצה חצי פורמלית.</div>
+      </div>
+      <div class="cmd-card">
+        <div class="ct">מפק"צ</div>
+        <div class="cd">דוגמה אישית — זה הסטנדרט. הנקודה הכי קרובה ללוחם. מתדרך לפני כל משימה, מתחקר אחרי. מזהה את הלוחם שנשבר לפני שהוא יודע.</div>
+      </div>
+      <div class="cmd-card">
+        <div class="ct">פלס"מ</div>
+        <div class="cd">לפני שאתה מקצוען — אתה מפקד. הכר את חייליך. אם אתה לא הכי טוב, כל התחום נופל. נצל את התע"מ לשיפור מקצועי.</div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:12px">מצפה מכולכם לחלוק עליי — לא לפניה או אחריה. מפקד שמסכים איתי כל הזמן — או לא חושב, או מפחד. שתי האפשרויות לא מתאימות לתפקיד.</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="ftitle">▪ שלושה דברים לזכור ▪</div>
+  <div class="three-sum">
+    <div class="sum-item">
+      <div class="sum-num">1</div>
+      <div class="sum-text">משימת הגנה לפני הכל, אחריות מעל למוטל</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">2</div>
+      <div class="sum-text">הסטנדרט נקבע עכשיו — כל מה שנעשה כאן נעשה לדורות</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">3</div>
+      <div class="sum-text">תחקיר יומי הוא לא טקס — הוא המהות</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggle(header) {
+  var body = header.nextElementSibling;
+  var chevron = header.querySelector('.chevron');
+  var isOpen = body.classList.contains('open');
+  document.querySelectorAll('.section-body').forEach(function(b) { b.classList.remove('open'); });
+  document.querySelectorAll('.chevron').forEach(function(c) { c.classList.remove('open'); });
+  if (!isOpen) {
+    body.classList.add('open');
+    chevron.classList.add('open');
+  }
+}
+
+// iOS touch fix — ensures onclick fires reliably on all elements
+document.querySelectorAll('.section-header').forEach(function(el) {
+  el.addEventListener('touchend', function(e) {
+    e.preventDefault();
+    toggle(el);
+  }, { passive: false });
+});
+</script>
+</body>
+</html>
